@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YY Todo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="island" class="island collapsed">
+    <!-- 收起状态：胶囊 -->
+    <button id="capsule" class="capsule" type="button" aria-expanded="false" aria-controls="panel">
+      <svg class="ring" viewBox="0 0 20 20" aria-hidden="true">
+        <circle class="ring-bg" cx="10" cy="10" r="7"></circle>
+        <circle class="ring-fg" cx="10" cy="10" r="7"></circle>
+      </svg>
+      <span class="count" id="capCount">0/0</span>
+      <span class="current" id="capCurrent"></span>
+      <span class="cap-time" id="capTime" hidden></span>
+      <span class="cap-items" id="capMulti" hidden></span>
+      <span class="cap-today" id="capToday" hidden title="今天累计专注时长"></span>
+    </button>
+
+    <!-- 展开状态：清单面板 -->
+    <div id="panel" class="panel" inert>
+      <header class="bar" data-tauri-drag-region>
+        <svg class="ring" viewBox="0 0 20 20" aria-hidden="true">
+          <circle class="ring-bg" cx="10" cy="10" r="7"></circle>
+          <circle class="ring-fg" cx="10" cy="10" r="7"></circle>
+        </svg>
+        <span class="bar-title" id="barTitle"></span>
+        <span class="bar-space"></span>
+        <button id="btnCopy" class="text-btn" type="button" hidden>复制近 7 天</button>
+        <button id="btnHistory" class="text-btn" type="button">历史</button>
+        <button id="btnPin" class="icon-btn" type="button" aria-pressed="false" title="保持展开" aria-label="保持展开">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2 1.8 14.2 5.8 12.6 6.6 10.4 8.8 10.6 11.6 9.4 12.8 6.6 9.9 3 13.5 2.5 13 6.1 9.4 3.2 6.6 4.4 5.4 7.2 5.6 9.4 3.4z"/></svg>
+        </button>
+        <button id="btnQuit" class="icon-btn" type="button" title="退出" aria-label="退出" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div id="list" class="list"></div>
+      <div id="history" class="history" hidden></div>
+      <div id="obsidianRow" class="obsidian-row" hidden>
+        <div class="obsidian-top">
+          <button id="btnObsidian" class="text-btn" type="button" title="把近 7 天的完成记录写进 Obsidian 库里的一篇文档，同一天再次保存会覆盖">存到 Obsidian</button>
+          <span class="bar-space"></span>
+          <button id="btnObsidianReset" class="text-btn obsidian-small" type="button" title="忘掉手动改过的位置，回到自动查找当前打开的 Obsidian 库" hidden>恢复默认</button>
+          <button id="btnObsidianWhere" class="text-btn obsidian-small" type="button" title="换一个保存的文件夹或文件名">更改…</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden>
+        <span id="toastText"></span>
+        <button id="toastAction" class="text-btn" type="button" hidden></button>
+      </div>
+
+      <form id="addForm" class="add" autocomplete="off">
+        <span class="add-mark" aria-hidden="true"></span>
+        <input id="addInput" type="text" maxlength="500" aria-label="添加待办">
+        <span class="add-hint" id="addHint" aria-hidden="true"></span>
+      </form>
+
+    </div>
+  </div>
+
+  <p class="preview-note">浏览器预览：数据只保存在这个浏览器里。装成桌面应用后才会写入 SQLite。</p>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

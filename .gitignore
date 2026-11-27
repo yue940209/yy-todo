@@ -1,0 +1,18 @@
+# Builds
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+*.dmg
+
+# Tauri generates these on every build; only the desktop icons are used
+src-tauri/icons/android/
+src-tauri/icons/ios/
+src-tauri/icons/Square*.png
+src-tauri/icons/StoreLogo.png
+
+# Local notes
+开发笔记.md
+original-web/
+
+# macOS
+.DS_Store
